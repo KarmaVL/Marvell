@@ -1,0 +1,76 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* BACKGROUND */
+#bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  filter: blur(25px) brightness(0.4);
+  transform: scale(1.2);
+
+  z-index: 0;
+  transition: 1s;
+}
+
+/* OVERLAY GELAP */
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.8));
+  z-index: 1;
+}
+
+/* FOTO UTAMA */
+#photo {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+
+  border-radius: 20px;
+
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  box-shadow: 0 0 40px rgba(255, 77, 109, 0.6);
+
+  z-index: 2;
+
+  transition: opacity 0.8s ease, transform 2s ease;
+}
+
+/* TEXT CONFESSION */
+#text {
+  position: absolute;
+  bottom: 80px;
+  width: 100%;
+  text-align: center;
+
+  color: white;
+  font-size: 24px;
+  letter-spacing: 2px;
+
+  opacity: 0;
+  transition: opacity 1s;
+
+  z-index: 3;
+}
+
+/* FLOAT EFFECT */
+@keyframes float {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -53%) scale(1.05); }
+}
+
+#photo {
+  animation: float 6s ease-in-out infinite;
+}
